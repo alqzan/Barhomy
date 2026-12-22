@@ -1,241 +1,26 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f1ec">
-  <meta name="description" content="برهومي — مساحة رقمية تبدأ ببساطة وتكبر مع الوقت.">
-  <title>برهومي</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f3f1ec;
-      --ink: #171715;
-      --muted: #77756f;
-      --line: #d8d5ce;
-      --accent: #b9b5aa;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-    }
-
-    a { color: inherit; }
-
-    .page {
-      width: min(100% - 48px, 1120px);
-      margin: 0 auto;
-    }
-
-    header {
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: .02em;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--ink);
-      border-radius: 50%;
-      font-size: 16px;
-      font-weight: 500;
-    }
-
-    .nav-link {
-      color: var(--muted);
-      font-size: 13px;
-      text-decoration: none;
-    }
-
-    .nav-link:hover { color: var(--ink); }
-
-    main {
-      min-height: min(690px, calc(100vh - 160px));
-      display: grid;
-      align-items: center;
-      padding: 76px 0 92px;
-    }
-
-    .hero {
-      position: relative;
-      max-width: 800px;
-      padding: 44px 0 64px;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 28px;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .08em;
-    }
-
-    .eyebrow::before {
-      width: 30px;
-      height: 1px;
-      background: var(--accent);
-      content: "";
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(76px, 15vw, 172px);
-      font-weight: 500;
-      line-height: .95;
-      letter-spacing: -.075em;
-    }
-
-    .intro {
-      max-width: 480px;
-      margin: 36px 0 0;
-      color: #55534e;
-      font-size: clamp(18px, 2.2vw, 23px);
-      line-height: 1.9;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin-top: 38px;
-    }
-
-    .primary-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      min-height: 52px;
-      padding: 0 22px;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 13px;
-      text-decoration: none;
-      transition: background .2s ease, transform .2s ease;
-    }
-
-    .primary-link:hover {
-      background: #3b3a36;
-      transform: translateY(-2px);
-    }
-
-    .arrow {
-      direction: ltr;
-      font-size: 17px;
-      line-height: 1;
-    }
-
-    .quiet-note {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .side-note {
-      position: absolute;
-      left: 0;
-      bottom: 42px;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .12em;
-      writing-mode: vertical-rl;
-    }
-
-    footer {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .footer-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #77756f;
-    }
-
-    @media (max-width: 600px) {
-      .page { width: min(100% - 36px, 1120px); }
-      header { min-height: 72px; }
-      main { min-height: calc(100vh - 144px); padding: 50px 0 70px; }
-      .hero { padding: 28px 0 40px; }
-      .intro { max-width: 360px; margin-top: 27px; }
-      .actions { align-items: flex-start; flex-direction: column; gap: 16px; margin-top: 30px; }
-      .side-note { display: none; }
-      footer { min-height: 72px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6efff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بيبي برهومي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="دفتر برهومي العائلي للنوم والرضعات والحفاضات والتطعيمات">
+<title>بيبي برهومي</title>
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./src/main.css">
+<link rel="stylesheet" href="./src/care.css">
+<link rel="stylesheet" href="./src/vaccines.css">
 </head>
 <body>
-  <div class="page">
-    <header>
-      <a class="brand" href="#home" aria-label="برهومي، الرئيسية">
-        <span class="brand-mark" aria-hidden="true">ب</span>
-        <span>برهومي</span>
-      </a>
-      <a class="nav-link" href="https://github.com/alqzan/Barhomy" target="_blank" rel="noopener noreferrer">المستودع ↗</a>
-    </header>
-
-    <main id="home">
-      <section class="hero" aria-labelledby="title">
-        <p class="eyebrow">مساحة رقمية شخصية</p>
-        <h1 id="title">برهومي</h1>
-        <p class="intro">مكان للأفكار التي تستحق أن تبدأ. هذه هي النسخة الأولى، والباقي يُبنى خطوة بخطوة.</p>
-        <div class="actions">
-          <a class="primary-link" href="https://github.com/alqzan/Barhomy" target="_blank" rel="noopener noreferrer">
-            استكشف المشروع <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-          <span class="quiet-note">نسخة أولى · قابل للتطوير</span>
-        </div>
-        <span class="side-note" aria-hidden="true">BARHOMY · 01</span>
-      </section>
-    </main>
-
-    <footer>
-      <span class="footer-label"><span class="status-dot" aria-hidden="true"></span>قيد التطوير</span>
-      <span>برهومي © 2026</span>
-    </footer>
-  </div>
-</body>
-</html>
+<a class="skip" href="#content">انتقل للمحتوى</a>
+<div id="app"></div>
+<dialog aria-labelledby="dialogTitle" id="sheet"><header><h2 id="dialogTitle"></h2><button class="icon-btn" data-action="close" aria-label="إغلاق"></button></header><div id="sheetBody"></div><div id="sheetMsg" role="status"></div></dialog>
+<div id="notice" role="status"></div>
+<noscript>فعّل جافاسكربت لاستخدام بيبي برهومي.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body></html>

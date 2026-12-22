@@ -1,0 +1,13 @@
+local-only/
+*.zip
+*.otf
+*thmanyah*.woff2
+*.pem
+*.key
+.env*
+*account*.json
+.firebase/
+node_modules/
+*.log
+__pycache__/
+barhomy-*.json

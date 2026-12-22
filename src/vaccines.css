@@ -1,0 +1,76 @@
+.vx,.vx-content,.vx-nav,.vx-delete,#vx-form {display:grid;gap:18px;min-width:0}
+.vx,.vx-reminder,#vx-form,.vx-delete {color:var(--ink);text-align:start;line-height:1.55}
+.vx h1,.vx h2,.vx h3,.vx p,#vx-form p,.vx-delete p {margin:0}
+.vx h1 {font-size:clamp(1.42rem,4vw,1.85rem)}
+.vx h2 {font-size:1.25rem}
+.vx h3,.vx-nav h2 {font-size:1.02rem}
+.vx p,#vx-form p,.vx-reminder small,.vx-entry small {display:block;font-size:.89rem;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.vx a {color:var(--blue);text-underline-offset:4px;font-size:.93rem;font-weight:600}
+.vx-row,.vx-reminder,.vx-header,.vx-links,.vx-entry,.vx-list li,.vx-choice,.vx-foot summary {display:flex;align-items:center;gap:12px}
+.vx-header,.vx-entry,.vx-foot summary {justify-content:space-between}
+.vx-header,.vx-links {flex-wrap:wrap}
+.vx-header .vx-row {flex:1 1 290px}
+.vx-header>a {padding-block:10px}
+.vx-badge {background:var(--soft);display:grid;place-items:center;border-radius:18px;width:50px;height:50px;flex:none;color:var(--blue)}
+.vx-reminder {width:100%;cursor:pointer;font:inherit;min-width:0}
+.vx-reminder>svg,.vx-row .btn,.vx-entry>span+span,.vx-choice bdi,.vx-list bdi {margin-inline-start:auto}
+.vx-row svg,.vx-reminder svg {flex:none}
+.vx-layout {display:grid;grid-template-columns:minmax(175px,23%) minmax(0,1fr);align-items:start;gap:20px}
+.vx-nav {gap:12px}
+.vx-nav h2 {padding-inline:8px}
+.vx-ages {display:flex;flex-direction:column;gap:5px}
+.vx-ages button,.vx-entry {background:transparent;font:inherit;color:inherit;text-align:start;border:0;cursor:pointer}
+.vx-ages button {min-height:48px;padding:9px 14px;border-radius:15px;font-size:.95rem;font-weight:600;white-space:nowrap}
+.vx-ages button[aria-pressed=true] {background:var(--paper);box-shadow:var(--shadow);color:var(--blue);outline:1px solid var(--line)}
+.vx-ages small,.vx-list small,.vx-entry>span+span {color:var(--blue);display:flex;gap:5px;align-items:center;font-size:.81rem}
+.vx-entry>span+span {white-space:nowrap}
+.vx-ages button:hover,.vx-entry:hover {background:var(--soft)}
+.vx-content>section+section {padding-top:16px;border-top:1px solid var(--line)}
+.vx-book {padding:16px;background:var(--soft);border-radius:18px}
+.vx-book svg {color:var(--blue)}
+.vx-book .vx-row>div,.vx-entry>span {min-width:0;overflow-wrap:anywhere}
+.vx-book .vx-row>div {flex:1}
+.vx-row .btn {width:auto;font-size:.91rem;padding:9px 15px;white-space:nowrap;min-height:46px;gap:5px}
+.vx-list {list-style:none;margin:12px 0 0;padding:0;font-size:.94rem}
+.vx-list li {gap:10px;padding:11px 0}
+.vx-list li+li,.vx-entry+.vx-entry {border-top:1px solid var(--line)}
+.vx-list li>span {flex:1}
+.vx-list bdi,.vx-choice bdi {color:var(--muted);font:500 .78rem system-ui,sans-serif}
+.vx-entry {width:100%;padding:12px 0}
+.vx-entry small {font-size:.84rem}
+.vx-foot summary {cursor:pointer;font-weight:600;list-style:none;min-height:30px}
+.vx-foot summary::-webkit-details-marker {display:none}
+.vx-foot[open] summary svg {transform:rotate(180deg)}
+.vx-foot p,.vx-links {margin-top:12px}
+.vx-links {column-gap:22px}
+.vx-delete,.vx-delete .btn,#vx-form .btn {width:100%}
+#vx-form {gap:13px}
+#vx-form fieldset {border:1px solid var(--line);border-radius:16px;margin:0;padding:0 12px 8px;min-width:0}
+#vx-form legend {font-size:.9rem;color:var(--muted)}
+#vx-form .field,#vx-form select,#vx-form input:not([type=checkbox]) {min-width:0;width:100%}
+.vx-choice {gap:9px;cursor:pointer;min-height:45px;font-size:.92rem}
+.vx-choice+.vx-choice {border-top:1px solid var(--line)}
+#vx-form .vx-choice input {width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--blue);flex:none;appearance:auto}
+#vx-form .vx-choice:has(:disabled) {color:var(--muted);cursor:default}
+#vx-form [hidden] {display:none}
+#vx-form [role=alert],.vx [role=alert] {color:var(--ink);font-weight:600}
+@media (max-width:740px) {
+  .vx {gap:14px}
+  .vx-layout {grid-template-columns:minmax(0,1fr);gap:10px}
+  .vx-nav {gap:3px}
+  .vx-nav h2 {padding:0}
+  .vx-ages {flex-direction:row;align-items:center;overflow-x:auto;padding:6px 2px 10px;gap:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .vx-ages button {border:1px solid var(--line);padding:7px 12px}
+  .vx-ages button[aria-pressed=true] {box-shadow:none;border-color:var(--blue);outline:none}
+  .vx-header {gap:3px}
+  .vx-content.card {padding:16px}
+  .vx-content .vx-row {gap:8px;flex-wrap:wrap}
+  .vx-content .vx-row .btn {padding:8px 12px;font-size:.86rem}
+  .vx-book {padding:12px}
+  .vx-book .vx-row>div {min-width:120px}
+  .vx-book .vx-row .btn {width:100%}
+  .vx-list small {gap:2px}
+  .vx-list li {gap:6px}
+  .vx-entry {align-items:start}
+  .vx-badge {width:42px;height:42px;border-radius:15px}
+}

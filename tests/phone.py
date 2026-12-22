@@ -1,0 +1,81 @@
+"""Use a disposable browser profile, always with synthetic data and no Firebase."""
+from playwright.sync_api import sync_playwright
+import os, sys
+with sync_playwright() as p:
+    engine = os.environ.get('ENGINE','chromium')
+    browser = getattr(p,engine).launch(**({'executable_path':os.environ.get('CHROMIUM','/usr/bin/chromium')} if engine=='chromium' else ({'executable_path':os.environ['WEBKIT_BIN']} if 'WEBKIT_BIN' in os.environ else {})))
+    page = browser.new_page(viewport={'width':360,'height':800},is_mobile=True,has_touch=True,locale='ar-SA',timezone_id='Asia/Riyadh')
+    page.set_default_timeout(4500)
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3000/',wait_until='networkidle')
+    def hit(css): page.locator(css+':visible').first.click()
+    def act(x): hit('[data-action="'+x+'"]')
+    def care(x): hit('[data-care="'+x+'"]')
+    def nav(x): hit('nav [data-go="'+x+'"]')
+    def stored():return page.evaluate('localStorage.getItem("barhomy.home.v1")')
+    def fits():
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        assert not errors, errors
+    fits()
+    act('install');act('close')
+    act('due')
+    page.fill('[name=due]','2031-01-01')
+    hit('dialog [type=submit]')
+    act('tasks')
+    page.locator('dialog input[type=checkbox]').first.check()
+    hit('#saveTasks')
+    orig=stored()
+    assert orig and '2031-01-01' in orig
+    act('try');act('wait');act('birthday')
+    hit('dialog [type=submit]');hit('.welcome button')
+    act('scenarios');act('night')
+    care('sleep');act('clock');act('add35');act('roles');act('role1');care('sleep')
+    assert '١٥ د' in page.inner_text('.bb-stats'), page.inner_text('.bb-stats')
+    care('feed');care('bottle')
+    hit('.bb-notice [data-care^="edit:"]')
+    page.fill('input[name=ml]','60');hit('#bb-form .bb-primary')
+    care('diaper');care('both');care('لين')
+    assert '٦٠ مل' in page.inner_text('.bb-stats')
+    act('roles');act('role2');care('handoff');care('read')
+    nav('log');care('prev')
+    assert '٢٠ د' in page.inner_text('.bb-stats'),page.inner_text('.bb-stats')
+    act('memories')
+    hit('#newMoment')
+    page.fill('[name=text]','أول ابتسامة')
+    hit('#sheet form button[type=submit]')
+    act('memories')
+    assert 'أول ابتسامة' in page.inner_text('#sheetBody')
+    act('close')
+    act('report');hit('#seven')
+    assert '٦٠ مل' in page.inner_text('.report')
+    act('close')
+    nav('now');act('mascot');assert not page.locator('.bb-bear').count()
+    act('scenarios');act('visit');fits()
+    assert page.locator('[aria-pressed=true]').first.get_attribute('data-vx-age')=='m2'
+    hit('[data-vx-action=appointment]')
+    page.fill('[name=day]','2031-02-28');page.fill('[name=time]','10:30')
+    hit('#vx-form [type=submit]')
+    hit('[data-vx-action=add]');page.locator('[name=codes]').first.check();page.select_option('[name=source]',index=1)
+    hit('#vx-form [type=submit]')
+    assert page.locator('.vx-entry').count()==1
+    act('exit');assert stored()==orig
+    hit('.bar [data-go=settings]');act('mode');act('dark')
+    assert page.locator('html.dark').count()
+    nav('home');act('birthday');hit('dialog [type=submit]');hit('.welcome button')
+    care('feed');care('nursing')
+    page.reload(wait_until='networkidle')
+    assert 'طبيعي' in page.inner_text('.bb-quick')
+    for width in [320,360,390,768,1366]:
+        page.set_viewport_size({'width':width,'height':800})
+        fits()
+    if engine=='chromium':
+        page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
+        page.context.set_offline(True)
+        page.reload()
+        page.wait_for_selector('.bb')
+        assert 'طبيعي' in page.inner_text('.bb-quick')
+        assert page.evaluate('caches.keys().then(k=>k.length)')==1
+    print(engine,'OK',errors)
+    assert not errors
+    browser.close()

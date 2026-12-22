@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function google() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /families/{familyId} {
+      function member() {
+        return google() && get(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid)).data.active == true;
+      }
+
+      function date(value) {
+        return value is string && (value == '' || value.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'));
+      }
+
+      function valid(doc) {
+        let d = doc.data;
+        return doc.keys().hasOnly(['data', 'revision', 'updatedBy', 'updatedAt'])
+          && doc.revision is int
+          && doc.updatedBy == request.auth.uid
+          && doc.updatedAt == request.time
+          && d is map && d.born is bool && d.events is list
+          && date(d.birth) && date(d.due)
+          && d.birthTime is string
+          && (d.birthTime == '' || d.birthTime.matches('([01][0-9]|2[0-3]):[0-5][0-9]'))
+          && d.seen is map && d.vaccines is map && d.tasks is list && d.notes is list;
+      }
+
+      allow get: if member();
+      allow create: if member() && valid(request.resource.data) && request.resource.data.revision == 1;
+      allow update: if member() && valid(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1;
+
+      // Membership is provisioned in the console. No writes, listing or self-enrollment.
+      match /members/{uid} {
+        allow get: if google() && request.auth.uid == uid;
+      }
+    }
+    // All other operations, including listing families and deleting the document, are denied.
+  }
+}
